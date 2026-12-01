@@ -65,6 +65,8 @@ ul.rules{margin:0;padding-left:1.2em;display:grid;gap:8px}
 .go{display:grid;gap:12px;margin-top:22px}
 .btn{display:block;width:100%;font:inherit;font-family:var(--font-head);font-weight:600;font-size:1.25rem;padding:18px;border:0;border-radius:14px;background:var(--berry);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
 .btn:hover{background:var(--berry-dark)}
+.btn.surprise{background:#fff;color:var(--berry);border:3px solid var(--berry)}
+.btn.surprise:hover{background:var(--pine-soft)}
 .btn.alt{background:#1f5c3f}
 .btn.alt:hover{background:#174630}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -143,7 +145,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
   <section class="view" id="view-party">
     <div class="card invite">
       <p class="big-hello">Party details 🎉</p>
-      <p id="inviteNote" style="margin:0">Come celebrate Christmas with the whole family. Bring your appetite, a dish to share, and your gifts.</p>
+      <p id="inviteNote" style="margin:0">Come celebrate Christmas with family and friends! Bring your appetite, a dish to share, and your gifts.</p>
       <p class="fun-line">🎉 Lots of games and prizes so bring your <span style="white-space:nowrap">A-game!</span></p>
       <ul class="facts">
         <li><span class="ico" aria-hidden="true">📅</span><div><span class="k">Date</span><span class="v" id="f-date"></span></div></li>
@@ -159,6 +161,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
       <div class="price">💵 $100 gift, no more and no less 🎅</div>
       <p style="margin:0 0 6px">You already drew a name. Go to <strong>Christmas Wish List</strong> to see what that person wants, and add your own list too.</p>
       <p style="margin:10px 0 0;font-weight:600">🧾 Tuck in a gift receipt in case they change their mind. Even Santa takes returns! 🎅</p>
+      <p style="margin:10px 0 0;font-weight:600">🎁 No wish list? No worries, a surprise gift is totally fine!</p>
     </div>
 
     <div class="card we">
@@ -221,6 +224,10 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
           <label for="wishes">Wish list links <span class="hint">Paste a link for each gift, one per line. Or paste one link to your whole wish list, like an Amazon list. You can also just type ideas.</span></label>
           <textarea id="wishes" name="wishes" maxlength="3000" placeholder="Paste your links here"></textarea>
         </div>
+        <div class="field">
+          <span class="label">No wish list? Tap this instead:</span>
+          <button class="btn surprise" type="button" id="surpriseBtn">🎁 Surprise me!</button>
+        </div>
         <button class="btn" type="submit" id="saveBtn">Save my wish list</button>
         <div id="formMsg" class="msg" hidden role="status"></div>
       </form>
@@ -237,6 +244,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
         <input type="text" id="find" placeholder="Type a name" autocomplete="off">
       </div>
       <div class="list" id="list"><p class="empty">Loading the wish lists…</p></div>
+      <p class="fun-line" style="font-size:1.05rem">🎁 Don't see your person's list yet? Give them a day or two, they might still be checking it twice! 🎅 No list at all? Just surprise them, that's totally fine.</p>
       <p class="note">Made a mistake? Just add your list again with the fix, and tell the host to remove the old one.</p>
     </div>
   </section>
@@ -436,15 +444,18 @@ var PARTY = {
 
   function showMsg(id, kind, text){ var m = document.getElementById(id); m.hidden = false; m.className = "msg " + kind; m.textContent = text; }
 
-  document.getElementById("wishForm").addEventListener("submit", async function(ev){
-    ev.preventDefault();
-    var form = ev.target;
+  var SURPRISE = "🎁 Surprise me!";
+  document.getElementById("wishForm").addEventListener("submit", function(ev){ ev.preventDefault(); saveWish(false); });
+  document.getElementById("surpriseBtn").addEventListener("click", function(){ saveWish(true); });
+  async function saveWish(surprise){
+    var form = document.getElementById("wishForm");
     var name = document.getElementById("name").value.trim();
-    var text = document.getElementById("wishes").value.trim();
+    var text = surprise ? SURPRISE : document.getElementById("wishes").value.trim();
     var group = document.getElementById("g-kid").checked ? "Kid" : "Grown up";
-    if (!name) { showMsg("formMsg", "err", "Please type a name."); document.getElementById("name").focus(); return; }
-    if (!text) { showMsg("formMsg", "err", "Please add at least one link or wish."); document.getElementById("wishes").focus(); return; }
-    var btn = document.getElementById("saveBtn");
+    if (!name) { showMsg("formMsg", "err", "Please type a name first."); document.getElementById("name").focus(); return; }
+    if (!text) { showMsg("formMsg", "err", "Please add at least one link or wish. No list? Tap 🎁 Surprise me!"); document.getElementById("wishes").focus(); return; }
+    var btn = document.getElementById(surprise ? "surpriseBtn" : "saveBtn");
+    var label = btn.textContent;
     btn.disabled = true; btn.textContent = "Saving…";
     try {
       await insert("WishLists", { name: name, group: group, wishes: text });
@@ -456,9 +467,9 @@ var PARTY = {
     } catch (e) {
       showMsg("formMsg", "err", "Sorry, it did not save. Please check your internet and tap Save again.");
     } finally {
-      btn.disabled = false; btn.textContent = "Save my wish list";
+      btn.disabled = false; btn.textContent = label;
     }
-  });
+  }
 
   /* ---------- potluck ---------- */
   var KINDS = [["Main dish","🍗"],["Side dish","🥗"],["Dessert","🍰"],["Drinks","🥤"]];
