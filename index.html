@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuismas 2026</title>
+<meta name="description" content="Party details, Christmas wish lists, and the potluck for our family Christmas.">
+<meta property="og:title" content="You're invited to Cuismas 2026">
+<meta property="og:description" content="Party details, wish lists, and the potluck.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Lexend:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column, big touch targets, sticky 3 tab bar on top. */
+:root{
+  --pine:#a3172b;
+  --pine-soft:#fdeaed;
+  --berry:#c8102e;
+  --berry-dark:#8e0b20;
+  --ink:#2a1c1e;
+  --muted:#615456;
+  --paper:#ffffff;
+  --snow:#fff6f4;
+  --line:#efcfd4;
+  --gold:#f2c14e;
+  --gold-soft:#fdf3d6;
+  --font-head:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Lexend","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:20px;scroll-padding-top:110px}
+body{margin:0;background:var(--snow);color:var(--ink);font-family:var(--font-body);line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--pine);color:#fff;text-align:center}
+header .wrap{padding-block:30px 20px}
+.pre{margin:0;font-weight:600;letter-spacing:.18em;font-size:.85rem;color:var(--gold)}
+header h1{font-family:var(--font-head);font-weight:600;font-size:3.4rem;line-height:1;margin:.12em 0 0}
+.yr{font-family:var(--font-head);font-weight:600;font-size:1.8rem;color:var(--gold);margin:0;line-height:1.1}
+.sub{margin:.55em 0 .2em;font-size:1.15rem;font-weight:500}
+.tags{margin:0;font-size:.85rem;color:#fbdde2}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--pine);padding-bottom:12px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px;border-radius:14px;background:#fff;color:var(--pine);border:3px solid #fff;text-decoration:none;font-family:var(--font-head);font-weight:600;font-size:1rem;text-align:center;line-height:1.15;padding:6px 4px}
+nav.tabs a span{font-size:1.5rem;line-height:1}
+nav.tabs a[aria-current=page]{background:var(--gold);border-color:var(--gold);color:var(--ink);box-shadow:0 0 0 3px #fff}
+nav.tabs a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{padding-bottom:64px}
+section.view[hidden]{display:none}
+h2{font-family:var(--font-head);font-weight:600;font-size:1.55rem;margin:0 0 .5em;color:var(--pine);text-wrap:balance}
+h3{font-family:var(--font-head);font-weight:600}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:22px 20px;margin-top:22px}
+.card.invite{border-color:var(--berry);border-width:3px}
+.big-hello{font-family:var(--font-head);font-weight:600;font-size:2rem;color:var(--berry);margin:0 0 .2em;line-height:1.15}
+.facts{display:grid;gap:14px;margin:18px 0 0;padding:0;list-style:none}
+.facts li{display:flex;gap:14px;align-items:flex-start}
+.facts li[hidden]{display:none}
+.facts .ico{flex:none;font-size:1.6rem;line-height:1.2;width:36px;text-align:center}
+.facts .k{display:block;font-size:.85rem;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.facts .v{display:block;font-size:1.1rem;font-weight:600;overflow-wrap:anywhere}
+.soon{color:var(--muted);font-weight:400;font-style:italic}
+.facts a{color:var(--pine)}
+.price{display:inline-block;font-size:1.25rem!important;background:var(--gold-soft);border:2px solid var(--gold);border-radius:12px;padding:6px 14px;font-family:var(--font-head);font-weight:600;font-size:1.5rem;margin:4px 0 12px}
+ul.rules{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.go{display:grid;gap:12px;margin-top:22px}
+.btn{display:block;width:100%;font:inherit;font-family:var(--font-head);font-weight:600;font-size:1.25rem;padding:18px;border:0;border-radius:14px;background:var(--berry);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+.btn:hover{background:var(--berry-dark)}
+.btn.alt{background:#1f5c3f}
+.btn.alt:hover{background:#174630}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:wait}
+label,.label{display:block;font-weight:600;font-size:1.05rem;margin:0 0 8px}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:.9rem;margin-top:2px}
+.field{margin-bottom:24px}
+input[type=text],textarea{width:100%;font:inherit;font-size:1.05rem;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:180px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:3px solid var(--gold);border-color:var(--pine)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice label{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:88px;padding:10px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;text-align:center;font-size:1.05rem}
+.choice label span{font-size:1.7rem;line-height:1}
+.choice input:checked + label{border-color:var(--pine);background:var(--pine-soft);box-shadow:0 0 0 2px var(--pine)}
+.choice input:focus-visible + label{outline:3px solid var(--gold)}
+.msg{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:1rem}
+.msg.ok{background:var(--pine-soft);color:var(--pine);font-weight:500}
+.msg.err{background:#fbe9ec;color:var(--berry-dark)}
+.subtabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.subtab{font:inherit;font-family:var(--font-head);font-weight:600;font-size:1.1rem;padding:14px 8px;border-radius:12px;border:2px solid var(--pine);background:#fff;color:var(--pine);cursor:pointer}
+.subtab[aria-selected=true]{background:var(--pine);color:#fff}
+.subtab small{display:block;font-family:var(--font-body);font-weight:400;font-size:.8rem}
+.search{margin-bottom:18px}
+.list{display:grid;gap:14px}
+.person{border:2px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff}
+.person h3{font-size:1.35rem;margin:0 0 6px;color:var(--berry)}
+.person .wishes{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:1rem}
+.person a{color:var(--pine);font-weight:500}
+.group-h{font-size:1.25rem;color:var(--pine);margin:18px 0 8px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--line);padding-bottom:4px}
+.group-h:first-child{margin-top:0}
+.group-h small{font-family:var(--font-body);font-weight:400;font-size:.85rem;color:var(--muted)}
+.dish{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:1.05rem}
+.dish:last-child{border-bottom:0}
+.dish b{font-weight:600;overflow-wrap:anywhere}
+.dish span{color:var(--muted);text-align:right;flex:none;max-width:45%;overflow-wrap:anywhere}
+.names{display:flex;flex-wrap:wrap;gap:8px}
+.names span{background:var(--pine-soft);color:var(--pine);border-radius:999px;padding:6px 14px;font-weight:500;overflow-wrap:anywhere}
+.fun-line{margin:14px 0 0;background:var(--gold-soft);border:2px solid var(--gold);border-radius:12px;padding:10px 14px;font-family:var(--font-head);font-weight:600;font-size:1.2rem;color:var(--berry-dark)}
+.card.we{border:3px solid var(--gold);background:var(--gold-soft);padding:0;overflow:hidden}
+.we-top{padding:22px 20px 6px}
+.we-top h2{margin:0 0 8px}
+.we-steps{margin:0 12px 14px;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:6px 16px 10px}
+.we-step{padding:14px 0}
+.we-step h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:1.3rem;color:var(--pine)}
+.we-step h3 .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-size:1.1rem}
+.we-step h3 small{font-family:var(--font-body);font-weight:400;font-size:.9rem;color:var(--muted);margin-left:auto}
+.empty{color:var(--muted);text-align:center;padding:20px 8px}
+.note{color:var(--muted);font-size:.9rem;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
+@media (max-width:420px){html{font-size:18px}header h1{font-size:3rem}.big-hello{font-size:1.7rem}nav.tabs a{font-size:.95rem}}
+@media (prefers-reduced-motion:no-preference){.btn,.subtab,.choice label,nav.tabs a{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="pre">YOU'RE INVITED TO</p>
+    <h1>Cuismas</h1>
+    <p class="yr">2026</p>
+    <p class="sub">🎄 A Christmas Celebration 🎄</p>
+    <p class="tags">Family • Friends • Food • Festive Cheer</p>
+  </div>
+</header>
+<nav class="tabs" aria-label="Pages">
+  <div class="wrap">
+    <a href="#party" data-view="party"><span aria-hidden="true">🏠</span>Party Info</a>
+    <a href="#wishes" data-view="wishes"><span aria-hidden="true">🎁</span>Christmas Wish List</a>
+    <a href="#potluck" data-view="potluck"><span aria-hidden="true">🍽️</span>Potluck</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- PARTY INFO -->
+  <section class="view" id="view-party">
+    <div class="card invite">
+      <p class="big-hello">Party details 🎉</p>
+      <p id="inviteNote" style="margin:0">Come celebrate Christmas with the whole family. Bring your appetite, a dish to share, and your gifts.</p>
+      <p class="fun-line">🎉 Lots of games and prizes so bring your <span style="white-space:nowrap">A-game!</span></p>
+      <ul class="facts">
+        <li><span class="ico" aria-hidden="true">📅</span><div><span class="k">Date</span><span class="v" id="f-date"></span></div></li>
+        <li><span class="ico" aria-hidden="true">⏰</span><div><span class="k">Time</span><span class="v" id="f-time"></span></div></li>
+        <li><span class="ico" aria-hidden="true">📍</span><div><span class="k">Place</span><span class="v" id="f-place"></span></div></li>
+                <li id="row-dress"><span class="ico" aria-hidden="true">👕</span><div><span class="k">What to wear</span><span class="v" id="f-dress"></span></div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🎁 Gifts</h2>
+      <h3 style="margin:0 0 6px;font-size:1.25rem">Secret Santa</h3>
+      <div class="price">💵 $100 gift, no more and no less 🎅</div>
+      <p style="margin:0 0 6px">You already drew a name. Go to <strong>Christmas Wish List</strong> to see what that person wants, and add your own list too.</p>
+      <p style="margin:10px 0 0;font-weight:600">🧾 Tuck in a gift receipt in case they change their mind. Even Santa takes returns! 🎅</p>
+    </div>
+
+    <div class="card we">
+      <div class="we-top">
+        <h2>🐘 White Elephant gift exchange</h2>
+        <p style="margin:0 0 10px">Get ready for <strong>games, prizes, and lots of laughs!</strong> Gifts will get opened, swapped, and stolen. 😄</p>
+        <div class="price">💵 $50 gift, no more and no less 🐘</div>
+      </div>
+      <div class="we-steps">
+        <div class="we-step">
+          <h3><span class="num">1</span>The rules</h3>
+          <ul class="rules" id="weRules">
+            <li>Bring <strong>one wrapped gift</strong> worth $50.</li>
+            <li><strong>Don't put your name on it.</strong> Keep it a surprise!</li>
+            <li>Anyone can play. We'll explain the rules at the party.</li>
+          </ul>
+        </div>
+        <div class="we-step">
+          <h3><span class="num">2</span>Are you playing? 🙋</h3>
+          <p style="margin:0 0 14px">Type your name and tap the button so we know how many gifts to expect.</p>
+          <form id="weForm" novalidate>
+            <label for="wename">Your name</label>
+            <input type="text" id="wename" autocomplete="off" maxlength="60">
+            <button class="btn" type="submit" id="weBtn" style="margin-top:14px">🐘 Count me in!</button>
+            <div id="weMsg" class="msg" hidden role="status"></div>
+          </form>
+        </div>
+        <div class="we-step">
+          <h3><span class="num">3</span>Who's playing <small id="weCount"></small></h3>
+          <div id="weList"><p class="empty">Loading…</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="go">
+      <a class="btn" href="#wishes">🎁 Christmas Wish List</a>
+      <a class="btn alt" href="#potluck">🍽️ Add your potluck dish</a>
+    </div>
+  </section>
+
+  <!-- WISH LISTS -->
+  <section class="view" id="view-wishes" hidden>
+    <div class="card">
+      <h2>Add a wish list</h2>
+      <form id="wishForm" novalidate>
+        <div class="field">
+          <span class="label">Who is this list for?</span>
+          <div class="choice" role="radiogroup">
+            <input type="radio" name="group" id="g-adult" value="Grown up" checked>
+            <label for="g-adult"><span aria-hidden="true">🎅</span>Me<br>(Secret Santa)</label>
+            <input type="radio" name="group" id="g-kid" value="Kid">
+            <label for="g-kid"><span aria-hidden="true">🧸</span>A kid</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="name">Name <span class="hint" id="nameHint">Your first name is fine.</span></label>
+          <input type="text" id="name" name="name" autocomplete="off" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="wishes">Wish list links <span class="hint">Paste a link for each gift, one per line. Or paste one link to your whole wish list, like an Amazon list. You can also just type ideas.</span></label>
+          <textarea id="wishes" name="wishes" maxlength="3000" placeholder="Paste your links here"></textarea>
+        </div>
+        <button class="btn" type="submit" id="saveBtn">Save my wish list</button>
+        <div id="formMsg" class="msg" hidden role="status"></div>
+      </form>
+    </div>
+
+    <div class="card" id="lists">
+      <h2>🎄 Christmas Wish List</h2>
+      <div class="subtabs" role="tablist">
+        <button class="subtab" role="tab" aria-selected="true" data-group="Grown up">Secret Santa<small id="count-adult">&nbsp;</small></button>
+        <button class="subtab" role="tab" aria-selected="false" data-group="Kid">Kids<small id="count-kid">&nbsp;</small></button>
+      </div>
+      <div class="search">
+        <label for="find">Find a name</label>
+        <input type="text" id="find" placeholder="Type a name" autocomplete="off">
+      </div>
+      <div class="list" id="list"><p class="empty">Loading the wish lists…</p></div>
+      <p class="note">Made a mistake? Just add your list again with the fix, and tell the host to remove the old one.</p>
+    </div>
+  </section>
+
+  <!-- POTLUCK -->
+  <section class="view" id="view-potluck" hidden>
+    <div class="card">
+      <h2>What are you bringing?</h2>
+      <p style="margin:0 0 18px">It's a potluck! Please look at the list below first, so we don't end up with five desserts. 😄</p>
+      <form id="potForm" novalidate>
+        <div class="field">
+          <label for="pname">Your name</label>
+          <input type="text" id="pname" autocomplete="off" maxlength="60">
+        </div>
+        <div class="field">
+          <span class="label">What kind of food?</span>
+          <div class="choice" role="radiogroup">
+            <input type="radio" name="kind" id="k-main" value="Main dish" checked>
+            <label for="k-main"><span aria-hidden="true">🍗</span>Main dish</label>
+            <input type="radio" name="kind" id="k-side" value="Side dish">
+            <label for="k-side"><span aria-hidden="true">🥗</span>Side dish</label>
+            <input type="radio" name="kind" id="k-dessert" value="Dessert">
+            <label for="k-dessert"><span aria-hidden="true">🍰</span>Dessert</label>
+            <input type="radio" name="kind" id="k-drinks" value="Drinks">
+            <label for="k-drinks"><span aria-hidden="true">🥤</span>Drinks</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="dish">Your dish <span class="hint">For example: lumpia, mac and cheese, apple pie.</span></label>
+          <input type="text" id="dish" autocomplete="off" maxlength="80">
+        </div>
+        <button class="btn" type="submit" id="potBtn">Save my dish</button>
+        <div id="potMsg" class="msg" hidden role="status"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Who is bringing what</h2>
+      <div id="potList"><p class="empty">Loading the potluck list…</p></div>
+      <p class="note">Need to change your dish? Just add it again, and tell the host to remove the old one.</p>
+    </div>
+  </section>
+
+  <footer>Merry Christmas! 🎄</footer>
+</main>
+
+<script>
+/* ===== PARTY DETAILS: fill these in. Leave "" to show "Coming soon". ===== */
+var PARTY = {
+  date: "Friday, December 25",
+  time: "1:30 PM",
+  place: "3623 Rocky Meadow Court, Fairfax, VA 22033",          // full address, it becomes a map link
+  dress: "Comfy, cute or full Christmas sparkle, your call! Cameras will be out 📸"
+};
+/* ======================================================================== */
+
+(function(){
+  var DB = "https://helhtsarmcmtzmjelkoi.supabase.co/rest/v1/";
+  var KEY = "sb_publishable_hslkzVfdbhA1wvvCYBv_Rw_g2nfD5NT";
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- party info ---------- */
+  function fact(id, val){
+    var n = document.getElementById(id);
+    n.textContent = "";
+    if (val) n.textContent = val;
+    else n.appendChild(el("span", "soon", "Coming soon"));
+  }
+  fact("f-date", PARTY.date);
+  fact("f-time", PARTY.time);
+  if (PARTY.dress) fact("f-dress", PARTY.dress); else document.getElementById("row-dress").hidden = true;
+  (function(){
+    var n = document.getElementById("f-place");
+    n.textContent = "";
+    if (!PARTY.place) { n.appendChild(el("span", "soon", "Coming soon")); return; }
+    n.appendChild(document.createTextNode(PARTY.place));
+    n.appendChild(document.createElement("br"));
+    var a = el("a", null, "Open in Maps");
+    a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(PARTY.place);
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+    n.appendChild(a);
+  })();
+
+  /* ---------- tabs ---------- */
+  var views = ["party", "wishes", "potluck"];
+  function showView(){
+    var v = (location.hash || "#party").slice(1);
+    if (views.indexOf(v) === -1) v = "party";
+    views.forEach(function(name){
+      document.getElementById("view-" + name).hidden = name !== v;
+    });
+    document.querySelectorAll("nav.tabs a").forEach(function(a){
+      if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", showView);
+  showView();
+
+  /* ---------- Supabase data ---------- */
+  var TABLES = { WishLists: "wish_lists", Potluck: "potluck", WhiteElephant: "white_elephant" };
+  async function loadAll(collection){
+    var r = await fetch(DB + TABLES[collection] + "?select=*&order=id.asc&limit=2000", { headers: { apikey: KEY }, cache: "no-store" });
+    if (!r.ok) throw new Error("load " + r.status);
+    var rows = await r.json();
+    return rows.map(function(x){ if (x.grp) x.group = x.grp; return x; });
+  }
+  async function insert(collection, data){
+    var body = {};
+    Object.keys(data).forEach(function(k){ body[k === "group" ? "grp" : k] = data[k]; });
+    var r = await fetch(DB + TABLES[collection], {
+      method: "POST",
+      headers: { apikey: KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(body)
+    });
+    if (r.status === 409) { var e = new Error("duplicate"); e.duplicate = true; throw e; }
+    if (!r.ok) throw new Error("save " + r.status);
+  }
+  function byName(a, b){ return String(a.name || "").localeCompare(String(b.name || "")); }
+
+  /* ---------- wish lists ---------- */
+  var wishes = [];
+  var current = "Grown up";
+
+  function fillWishes(node, text){
+    var re = /(https?:\/\/[^\s<>"']+)/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var url = m[1].replace(/[).,!?]+$/, "");
+      var trail = m[1].slice(url.length);
+      var a = document.createElement("a");
+      a.href = url.replace(/^http:\/\//i, "https://");
+      a.target = "_blank"; a.rel = "noopener noreferrer";
+      var short = url.replace(/^https?:\/\/(www\.)?/i, "");
+      a.textContent = short.length > 40 ? short.slice(0, 40) + "…" : short;
+      node.appendChild(a);
+      if (trail) node.appendChild(document.createTextNode(trail));
+      last = m.index + m[1].length;
+    }
+    if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function renderWishes(){
+    var list = document.getElementById("list");
+    var q = document.getElementById("find").value.trim().toLowerCase();
+    var adults = wishes.filter(function(x){ return x.group !== "Kid"; });
+    var kids = wishes.filter(function(x){ return x.group === "Kid"; });
+    document.getElementById("count-adult").textContent = adults.length + (adults.length === 1 ? " list" : " lists");
+    document.getElementById("count-kid").textContent = kids.length + (kids.length === 1 ? " list" : " lists");
+    var shown = (current === "Kid" ? kids : adults).filter(function(x){
+      return !q || String(x.name || "").toLowerCase().indexOf(q) !== -1;
+    }).sort(byName);
+    list.textContent = "";
+    if (!shown.length) {
+      list.appendChild(el("p", "empty", q ? "No name matches that yet." : "No lists here yet. Be the first to add one above!"));
+      return;
+    }
+    shown.forEach(function(x){
+      var card = el("article", "person");
+      card.appendChild(el("h3", null, x.name || "No name"));
+      var p = el("p", "wishes");
+      fillWishes(p, String(x.wishes || ""));
+      card.appendChild(p);
+      list.appendChild(card);
+    });
+  }
+  async function refreshWishes(){
+    try { wishes = await loadAll("WishLists"); renderWishes(); }
+    catch (e) {
+      var list = document.getElementById("list"); list.textContent = "";
+      list.appendChild(el("p", "empty", "The lists did not load. Please check your internet and refresh the page."));
+    }
+  }
+  function selectGroup(group){
+    current = group;
+    document.querySelectorAll(".subtab").forEach(function(t){
+      t.setAttribute("aria-selected", t.dataset.group === group ? "true" : "false");
+    });
+    renderWishes();
+  }
+  document.querySelectorAll(".subtab").forEach(function(t){
+    t.addEventListener("click", function(){ selectGroup(t.dataset.group); });
+  });
+  document.getElementById("find").addEventListener("input", renderWishes);
+  document.querySelectorAll('input[name=group]').forEach(function(r){
+    r.addEventListener("change", function(){
+      document.getElementById("nameHint").textContent =
+        document.getElementById("g-kid").checked ? "Type the kid's name." : "Your first name is fine.";
+    });
+  });
+
+  function showMsg(id, kind, text){ var m = document.getElementById(id); m.hidden = false; m.className = "msg " + kind; m.textContent = text; }
+
+  document.getElementById("wishForm").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    var form = ev.target;
+    var name = document.getElementById("name").value.trim();
+    var text = document.getElementById("wishes").value.trim();
+    var group = document.getElementById("g-kid").checked ? "Kid" : "Grown up";
+    if (!name) { showMsg("formMsg", "err", "Please type a name."); document.getElementById("name").focus(); return; }
+    if (!text) { showMsg("formMsg", "err", "Please add at least one link or wish."); document.getElementById("wishes").focus(); return; }
+    var btn = document.getElementById("saveBtn");
+    btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      await insert("WishLists", { name: name, group: group, wishes: text });
+      form.reset();
+      document.getElementById("nameHint").textContent = "Your first name is fine.";
+      showMsg("formMsg", "ok", "Saved! Thank you, " + name + ". Your list is now in the " + (group === "Kid" ? "Kids" : "Secret Santa") + " tab below.");
+      await refreshWishes();
+      selectGroup(group);
+    } catch (e) {
+      showMsg("formMsg", "err", "Sorry, it did not save. Please check your internet and tap Save again.");
+    } finally {
+      btn.disabled = false; btn.textContent = "Save my wish list";
+    }
+  });
+
+  /* ---------- potluck ---------- */
+  var KINDS = [["Main dish","🍗"],["Side dish","🥗"],["Dessert","🍰"],["Drinks","🥤"]];
+  var dishes = [];
+  function renderPotluck(){
+    var box = document.getElementById("potList");
+    box.textContent = "";
+    if (!dishes.length) { box.appendChild(el("p", "empty", "No dishes yet. Be the first!")); return; }
+    KINDS.forEach(function(k){
+      var rows = dishes.filter(function(d){ return (d.kind || "Main dish") === k[0]; }).sort(byName);
+      var h = el("h3", "group-h");
+      h.appendChild(document.createTextNode(k[1] + " " + k[0]));
+      h.appendChild(el("small", null, rows.length ? rows.length + (rows.length === 1 ? " dish" : " dishes") : "none yet"));
+      box.appendChild(h);
+      rows.forEach(function(d){
+        var row = el("div", "dish");
+        row.appendChild(el("b", null, d.dish || ""));
+        row.appendChild(el("span", null, d.name || ""));
+        box.appendChild(row);
+      });
+    });
+  }
+  async function refreshPotluck(){
+    try { dishes = await loadAll("Potluck"); renderPotluck(); }
+    catch (e) {
+      var box = document.getElementById("potList"); box.textContent = "";
+      box.appendChild(el("p", "empty", "The list did not load. Please check your internet and refresh the page."));
+    }
+  }
+  document.getElementById("potForm").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    var form = ev.target;
+    var name = document.getElementById("pname").value.trim();
+    var dish = document.getElementById("dish").value.trim();
+    var kindEl = document.querySelector('input[name=kind]:checked');
+    var kind = kindEl ? kindEl.value : "Main dish";
+    if (!name) { showMsg("potMsg", "err", "Please type your name."); document.getElementById("pname").focus(); return; }
+    if (!dish) { showMsg("potMsg", "err", "Please type what you're bringing."); document.getElementById("dish").focus(); return; }
+    var btn = document.getElementById("potBtn");
+    btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      await insert("Potluck", { name: name, dish: dish, kind: kind });
+      form.reset();
+      showMsg("potMsg", "ok", "Thank you, " + name + "! " + dish + " is on the list below.");
+      await refreshPotluck();
+    } catch (e) {
+      showMsg("potMsg", "err", "Sorry, it did not save. Please check your internet and tap Save again.");
+    } finally {
+      btn.disabled = false; btn.textContent = "Save my dish";
+    }
+  });
+
+  /* ---------- white elephant sign up ---------- */
+  var players = [];
+  function renderPlayers(){
+    var box = document.getElementById("weList");
+    box.textContent = "";
+    var seen = {}, names = [];
+    players.forEach(function(p){
+      var n = String(p.name || "").trim();
+      var key = n.toLowerCase();
+      if (n && !seen[key]) { seen[key] = true; names.push(n); }
+    });
+    names.sort(function(a, b){ return a.localeCompare(b); });
+    document.getElementById("weCount").textContent = names.length + (names.length === 1 ? " person" : " people");
+    if (!names.length) { box.appendChild(el("p", "empty", "Nobody has joined yet. Be the first!")); return; }
+    var wrap = el("div", "names");
+    names.forEach(function(n){ wrap.appendChild(el("span", null, n)); });
+    box.appendChild(wrap);
+  }
+  async function refreshPlayers(){
+    try { players = await loadAll("WhiteElephant"); renderPlayers(); }
+    catch (e) {
+      var box = document.getElementById("weList"); box.textContent = "";
+      box.appendChild(el("p", "empty", "The list did not load. Please check your internet and refresh the page."));
+    }
+  }
+  document.getElementById("weForm").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    var form = ev.target;
+    var name = document.getElementById("wename").value.trim();
+    if (!name) { showMsg("weMsg", "err", "Please type your name."); document.getElementById("wename").focus(); return; }
+    var btn = document.getElementById("weBtn");
+    btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      await insert("WhiteElephant", { name: name });
+      form.reset();
+      showMsg("weMsg", "ok", "You joined as " + name + ". 🎉 Don't forget your wrapped gift!");
+      await refreshPlayers();
+    } catch (e) {
+      if (e.duplicate) { form.reset(); showMsg("weMsg", "ok", "You're already on the list, " + name + "! 🎉"); await refreshPlayers(); }
+      else showMsg("weMsg", "err", "Sorry, it did not save. Please check your internet and tap the button again.");
+    } finally {
+      btn.disabled = false; btn.textContent = "🐘 Count me in!";
+    }
+  });
+
+  refreshWishes();
+  refreshPotluck();
+  refreshPlayers();
+})();
+</script>
+</body>
+</html>
